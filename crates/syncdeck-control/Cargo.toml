@@ -1,0 +1,15 @@
+[package]
+name = "syncdeck-control"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+syncdeck-protocol = { path = "../syncdeck-protocol" }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://syncdeck.local/schemas/control-event.schema.json",
+  "title": "SyncDeck Control Event",
+  "description": "Normalized input events sent from Desktop Receiver to Android client when can_control is true.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["session_id", "seq", "timestamp_us", "event"],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "timestamp_us": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "event": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "pointer_id", "x_norm", "y_norm", "action"],
+          "properties": {
+            "kind": { "const": "touch" },
+            "pointer_id": { "type": "integer", "minimum": 0, "maximum": 9 },
+            "x_norm": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "y_norm": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "action": { "type": "string", "enum": ["down", "move", "up", "cancel"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "keycode", "pressed"],
+          "properties": {
+            "kind": { "const": "key" },
+            "keycode": { "type": "integer", "minimum": 0 },
+            "pressed": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "dx", "dy", "buttons"],
+          "properties": {
+            "kind": { "const": "mouse_delta" },
+            "dx": { "type": "number" },
+            "dy": { "type": "number" },
+            "buttons": { "type": "integer", "minimum": 0, "maximum": 255 }
+          }
+        }
+      ]
+    }
+  }
+}

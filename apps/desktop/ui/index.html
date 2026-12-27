@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SyncDeck Receiver — Cast Source &amp; Control Bridge</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>SyncDeck Receiver</h1>
+        <p class="subtitle">Zero-Internet LAN Cast Source &amp; Control Bridge (OBS handles recording/streaming)</p>
+      </div>
+      <span id="mode-badge" class="badge badge-idle">Idle</span>
+    </header>
+
+    <section id="anticheat-banner" class="alert hidden">
+      <div>
+        <strong>Anti-Cheat Risk Warning (Cast + Control):</strong>
+        Competitive mobile games may block remote input injection or penalize accounts. Use <code>Cast Only</code> for competitive titles.
+      </div>
+      <button id="ack-anticheat-btn" class="btn btn-warn">I Understand — Enable Control</button>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Session Status</h2>
+        <dl class="kv">
+          <dt>State</dt><dd id="session-state">Idle</dd>
+          <dt>Session ID</dt><dd id="session-id">—</dd>
+          <dt>mDNS Service</dt><dd id="mdns-info">_lanbridge._tcp.local.</dd>
+          <dt>Video Frames</dt><dd id="video-frames">0</dd>
+          <dt>Audio (Game / Mic)</dt><dd id="audio-counts">0 / 0</dd>
+          <dt>Cast Output Window</dt><dd id="cast-window-title">SyncDeck Cast Output (Borderless)</dd>
+        </dl>
+        <div class="actions">
+          <button id="end-session-btn" class="btn btn-danger" disabled>End Session</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Separated Audio Routing</h2>
+        <div class="field">
+          <label for="route-game">Game Audio Output</label>
+          <select id="route-game"></select>
+        </div>
+        <div class="field">
+          <label for="route-mic">Microphone Output</label>
+          <select id="route-mic"></select>
+        </div>
+        <div class="field">
+          <label for="route-alerts">System Alerts Output</label>
+          <select id="route-alerts"></select>
+        </div>
+        <p class="hint">Tip: Route Game and Mic to separate virtual cables for independent OBS Studio mixer sliders.</p>
+      </section>
+
+      <section class="card full-span">
+        <h2>Control &amp; Keymap Profile</h2>
+        <div class="row">
+          <div class="field grow">
+            <label for="keymap-select">Active Keymap Profile</label>
+            <select id="keymap-select">
+              <option value="default-mobile-fps">Standard Mobile FPS (WASD + Aim)</option>
+            </select>
+          </div>
+          <button id="test-control-btn" class="btn btn-primary" disabled>Send Test Touch Event</button>
+        </div>
+        <p id="control-status" class="hint">Waiting for an Android Cast + Control session...</p>
+      </section>
+
+      <section class="card full-span">
+        <h2>Network &amp; System Diagnostics</h2>
+        <dl class="kv">
+          <dt>LAN / Hotspot IPs</dt><dd id="diag-ips">—</dd>
+          <dt>Sleep Prevention</dt><dd id="diag-sleep">Inactive</dd>
+          <dt>Firewall Status</dt><dd id="diag-fw">Checking...</dd>
+        </dl>
+        <p id="diag-hint" class="hint"></p>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

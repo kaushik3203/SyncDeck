@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://syncdeck.local/schemas/keymap-profile.schema.json",
+  "title": "SyncDeck Keymap Profile",
+  "description": "1-to-1 keyboard/mouse to normalized touch-zone mapping profile for Android Cast+Control sessions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_id",
+    "name",
+    "reference_width",
+    "reference_height",
+    "bindings"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "profile_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "android_package": {
+      "type": "string"
+    },
+    "reference_width": {
+      "type": "integer",
+      "minimum": 320
+    },
+    "reference_height": {
+      "type": "integer",
+      "minimum": 320
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "key", "x_norm", "y_norm"],
+            "properties": {
+              "type": { "const": "tap" },
+              "label": { "type": "string" },
+              "key": { "type": "string", "minLength": 1 },
+              "x_norm": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "y_norm": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "up", "down", "left", "right", "center_x", "center_y", "radius_norm"],
+            "properties": {
+              "type": { "const": "dpad" },
+              "label": { "type": "string" },
+              "up": { "type": "string", "minLength": 1 },
+              "down": { "type": "string", "minLength": 1 },
+              "left": { "type": "string", "minLength": 1 },
+              "right": { "type": "string", "minLength": 1 },
+              "center_x": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "center_y": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "radius_norm": { "type": "number", "exclusiveMinimum": 0.0, "maximum": 0.5 }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "center_x", "center_y", "sensitivity"],
+            "properties": {
+              "type": { "const": "aim_pan" },
+              "label": { "type": "string" },
+              "toggle_key": { "type": "string" },
+              "center_x": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "center_y": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "sensitivity": { "type": "number", "exclusiveMinimum": 0.0, "maximum": 10.0 }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

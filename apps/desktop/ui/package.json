@@ -1,0 +1,9 @@
+{
+  "name": "syncdeck-desktop-ui",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "echo \"Desktop UI placeholder — Phase 4 me Tauri frontend initialize hoga\"",
+    "build": "echo \"Desktop UI placeholder build\""
+  }
+}

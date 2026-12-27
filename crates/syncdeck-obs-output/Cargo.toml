@@ -1,0 +1,15 @@
+[package]
+name = "syncdeck-obs-output"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bytemuck.workspace = true
+pollster.workspace = true
+syncdeck-decode = { path = "../syncdeck-decode" }
+wgpu.workspace = true
+winit.workspace = true
+
+[lints]
+workspace = true

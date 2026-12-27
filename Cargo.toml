@@ -1,0 +1,47 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/syncdeck-protocol",
+    "crates/syncdeck-discovery",
+    "crates/syncdeck-session",
+    "crates/syncdeck-ingest",
+    "crates/syncdeck-control",
+    "crates/syncdeck-decode",
+    "crates/syncdeck-audio",
+    "crates/syncdeck-obs-output",
+    "apps/desktop/src-tauri",
+    "tools/mock-client",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.43", features = ["io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+mdns-sd = "0.13"
+if-addrs = "0.13"
+uuid = { version = "1.12", features = ["v4"] }
+rand = "0.8"
+bytes = "1.10"
+wgpu = "24.0"
+winit = "0.30"
+bytemuck = { version = "1.21", features = ["derive"] }
+pollster = "0.4"
+windows = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_Power",
+    "Win32_Media_MediaFoundation",
+    "Win32_Media_Audio",
+] }
+socket2 = "0.5"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }

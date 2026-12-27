@@ -1,0 +1,13 @@
+[package]
+name = "syncdeck-discovery"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+if-addrs.workspace = true
+mdns-sd.workspace = true
+syncdeck-protocol = { path = "../syncdeck-protocol" }
+
+[lints]
+workspace = true

@@ -1,0 +1,12 @@
+[package]
+name = "syncdeck-ingest"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bytes.workspace = true
+syncdeck-protocol = { path = "../syncdeck-protocol" }
+
+[lints]
+workspace = true

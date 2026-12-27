@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://syncdeck.local/schemas/heartbeat.schema.json",
+  "title": "SyncDeck Heartbeat & Session Persistence Frame",
+  "description": "Heartbeat ping/pong, silent ring-buffer reattach, and explicit disconnect contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["message_type", "session_id", "seq", "timestamp_ms"],
+  "properties": {
+    "message_type": {
+      "type": "string",
+      "enum": ["ping", "pong", "reconnect_request", "reconnect_ack", "disconnect"]
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lease_token": {
+      "type": "string",
+      "minLength": 16
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "last_acked_media_seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "timestamp_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "disconnect_reason": {
+      "type": "string",
+      "enum": ["user_initiated"]
+    },
+    "rx_stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fps_actual": {
+          "type": "number",
+          "minimum": 0
+        },
+        "packet_loss_ppm": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "jitter_us": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "idr_requested": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

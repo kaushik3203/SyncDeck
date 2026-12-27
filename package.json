@@ -1,0 +1,15 @@
+{
+  "name": "syncdeck-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/desktop/ui"
+  ],
+  "scripts": {
+    "rust:check": "cargo check --workspace",
+    "rust:test": "cargo test --workspace",
+    "rust:lint": "cargo fmt --all -- --check && cargo clippy --workspace --all-targets -- -D warnings",
+    "ui:dev": "npm --workspace apps/desktop/ui run dev",
+    "ui:build": "npm --workspace apps/desktop/ui run build"
+  }
+}

@@ -48,9 +48,9 @@
 
 ---
 
-## 3. iOS Cast-Only Client Build (`apps/ios`, requires macOS + Xcode)
-1. Install XcodeGen on macOS (`brew install xcodegen`).
-2. Generate the Xcode project from `apps/ios/project.yml`:
+## 3. iOS Cast-Only Client Build (`apps/ios`, macOS + Xcode or GitHub Actions)
+1. **Cloud build without a Mac (`.github/workflows/ios-build.yml`):** Push changes or trigger **Actions -> Build iOS Cast-Only IPA (macOS) -> Run workflow** on GitHub to download `SyncDeck-iOS-unsigned.ipa` (sideload with Sideloadly/AltStore).
+2. **Local macOS build:** Install XcodeGen (`brew install xcodegen`), then generate the Xcode project from `apps/ios/project.yml`:
    ```bash
    cd apps/ios && xcodegen generate
    ```

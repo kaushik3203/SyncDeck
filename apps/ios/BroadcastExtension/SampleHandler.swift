@@ -8,7 +8,8 @@ final class SampleHandler: RPBroadcastSampleHandler {
     private var videoEncoder: VideoToolboxH264Encoder?
 
     override func broadcastStarted(withSetupInfo setupInfo: [String: NSObject]?) {
-        let target = SharedSessionConfig.loadTargetEndpoint() ?? ("192.168.137.1", 55100)
+        let target = SharedSessionConfig.loadTargetEndpoint()
+            ?? (hostIp: "192.168.137.1", tcpPort: 55100 as UInt16)
         let tx = LanCastTransport(hostIp: target.hostIp, tcpPort: target.tcpPort)
 
         let encoder = VideoToolboxH264Encoder { [weak tx] annexB, ptsUs, isKey, hasConfig in

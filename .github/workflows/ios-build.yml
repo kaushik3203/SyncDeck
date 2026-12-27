@@ -1,0 +1,56 @@
+name: Build iOS Cast-Only IPA (macOS)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/ios/**"
+      - ".github/workflows/ios-build.yml"
+
+jobs:
+  build-ios-ipa:
+    name: Build Unsigned iOS IPA
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: apps/ios
+        run: xcodegen generate
+
+      - name: Archive Release (Unsigned Device IPA)
+        working-directory: apps/ios
+        run: |
+          xcodebuild \
+            -project SyncDeck.xcodeproj \
+            -scheme SyncDeckApp \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath build/SyncDeck.xcarchive \
+            archive \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package Unsigned .ipa
+        working-directory: apps/ios
+        run: |
+          mkdir -p build/Payload
+          cp -R build/SyncDeck.xcarchive/Products/Applications/SyncDeckApp.app build/Payload/
+          cd build
+          zip -qry SyncDeck-iOS-unsigned.ipa Payload
+          ls -lh SyncDeck-iOS-unsigned.ipa
+
+      - name: Upload iOS Unsigned IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SyncDeck-iOS-unsigned-ipa
+          path: apps/ios/build/SyncDeck-iOS-unsigned.ipa
+          if-no-files-found: error
